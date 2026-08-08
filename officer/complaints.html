@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assigned Complaints Queue - Officer Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/forms.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+
+  <div class="gov-top-bar">
+    <div class="container">
+      <div>🏛️ <strong>Officer Operations Queue</strong></div>
+      <button id="sidebar-toggle-btn" class="btn-action" style="padding:0.2rem 0.5rem; font-size:0.75rem;">☰ Menu</button>
+    </div>
+  </div>
+
+  <div id="connection-status-banner"></div>
+
+  <div class="dashboard-wrapper">
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-user-info">
+          <div class="sidebar-avatar" id="sidebar-user-avatar">O</div>
+          <div>
+            <div class="sidebar-user-name" id="officer-name-display">Officer</div>
+            <div class="sidebar-user-role">OPERATIONS</div>
+          </div>
+        </div>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="/officer/dashboard.html" class="sidebar-link"><span>📊</span> Operations Dashboard</a></li>
+        <li><a href="/officer/complaints.html" class="sidebar-link active"><span>📋</span> Assigned Complaints Queue</a></li>
+        <li><a href="/officer/profile.html" class="sidebar-link"><span>👮</span> Officer Profile</a></li>
+        <li style="margin-top: auto;"><a href="#" id="sidebar-logout-btn" class="sidebar-link" style="color: #fca5a5;"><span>🚪</span> Sign Out</a></li>
+      </ul>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="dashboard-page-header">
+        <div>
+          <h1 class="dashboard-title">Assigned Field Complaints</h1>
+          <div class="dashboard-subtitle">Complaints assigned to your officer account or department queue.</div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="gov-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Priority</th>
+              <th>Date Assigned</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="officer-recent-tbody">
+            <!-- Loaded dynamically from API -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initOfficerDashboard } from '/js/officer.js';
+    import '/js/dashboard.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initOfficerDashboard();
+    });
+  </script>
+</body>
+</html>

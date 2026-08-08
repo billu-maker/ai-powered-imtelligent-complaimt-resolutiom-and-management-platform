@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Municipal Officer Login - Complaint Resolution System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/forms.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <style>
+    .login-tabs {
+      display: flex;
+      background: var(--color-gray-200);
+      border-radius: var(--radius-md, 8px);
+      padding: 4px;
+      margin-bottom: 1.5rem;
+      gap: 4px;
+    }
+    .login-tab {
+      flex: 1;
+      text-align: center;
+      padding: 0.5rem 0.25rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-gray-600);
+      border-radius: var(--radius-sm, 6px);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .login-tab.active {
+      background: #ffffff;
+      color: var(--color-navy-900);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .demo-credentials {
+      background: var(--color-gray-50);
+      border: 1px dashed var(--color-gray-300);
+      border-radius: var(--radius-md, 8px);
+      padding: 0.875rem;
+      margin-top: 1.25rem;
+      font-size: 0.8125rem;
+    }
+    .badge-officer {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 0.25rem 0.625rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body style="background: var(--color-gray-100); display: flex; flex-direction: column; min-height: 100vh;">
+
+  <!-- Official Seal Bar -->
+  <div class="gov-top-bar">
+    <div class="container">
+      <div>🏛️ <strong>Municipal Government Portal</strong></div>
+      <div>Departmental Officer & Field Personnel Portal</div>
+    </div>
+  </div>
+
+  <div id="connection-status-banner"></div>
+
+  <!-- Header -->
+  <nav class="gov-navbar">
+    <div class="gov-navbar-inner">
+      <a href="/" class="gov-logo">
+        <div class="gov-seal-icon">🏛️</div>
+        <div class="gov-title-wrapper">
+          <span class="gov-title">Municipal Portal</span>
+          <span class="gov-subtitle">Officer Authentication</span>
+        </div>
+      </a>
+      <a href="/login.html" class="btn-action">Portal Switch</a>
+    </div>
+  </nav>
+
+  <!-- Login Card Container -->
+  <main style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 2.5rem 1rem;">
+    <div class="card" style="width: 100%; max-width: 460px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);">
+      
+      <!-- Role Switcher Tabs -->
+      <div class="login-tabs">
+        <a href="/login.html" class="login-tab">
+          <span>👤 Citizen</span>
+        </a>
+        <a href="/officer-login.html" class="login-tab active">
+          <span>👮 Officer</span>
+        </a>
+        <a href="/admin-login.html" class="login-tab">
+          <span>⚙️ Admin</span>
+        </a>
+      </div>
+
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <span class="badge-officer">
+          🛡️ Authorized Field Staff
+        </span>
+        <div style="width: 56px; height: 56px; border-radius: 50%; background: #1d4ed8; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-size: 1.625rem; margin: 0.5rem auto 0.75rem auto; box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);">
+          👮‍♂️
+        </div>
+        <h2 style="font-size: 1.375rem; font-weight: 800; color: var(--color-navy-900); margin: 0;">Officer Portal Sign In</h2>
+        <p style="font-size: 0.875rem; color: var(--color-gray-600); margin-top: 0.25rem;">
+          Access assigned municipal complaints, update status, and attach site resolutions
+        </p>
+      </div>
+
+      <form id="officer-login-form">
+        <div class="form-group">
+          <label class="form-label" for="officer-email">Officer Email / Service ID <span class="required">*</span></label>
+          <input type="email" id="officer-email" class="form-control" placeholder="officer@municipal.gov" required value="officer@municipal.gov" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="officer-dept">Department Badge / Code <span style="font-size: 0.75rem; color: var(--color-gray-500); font-weight: normal;">(Optional)</span></label>
+          <select id="officer-dept" class="form-control">
+            <option value="ALL">All Departments / General Field Officer</option>
+            <option value="PWD">Public Works Department (PWD)</option>
+            <option value="SANITATION">Sanitation & Waste Management</option>
+            <option value="ELECTRICAL">Street Lighting & Electrical</option>
+            <option value="WATER">Water Supply & Drainage</option>
+            <option value="TRAFFIC">Traffic & Public Transport</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="officer-password">Password <span class="required">*</span></label>
+          <input type="password" id="officer-password" class="form-control" placeholder="••••••••" required value="Officer@123" />
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; font-size: 0.8125rem;">
+          <label style="display: flex; align-items: center; gap: 0.375rem; cursor: pointer; color: var(--color-gray-700);">
+            <input type="checkbox" checked id="remember-officer" style="accent-color: #1d4ed8;" />
+            Remember Duty Session
+          </label>
+          <a href="#" id="duty-help-link" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Need Help?</a>
+        </div>
+
+        <button type="submit" id="officer-submit-btn" class="nav-btn-primary" style="width: 100%; justify-content: center; padding: 0.75rem; font-size: 0.9375rem; background: #1d4ed8; border-color: #1d4ed8;">
+          👮 Sign In to Officer Dashboard
+        </button>
+      </form>
+
+      <!-- Quick Fill Credentials -->
+      <div class="demo-credentials">
+        <div style="font-weight: 700; color: var(--color-navy-900); margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between;">
+          <span>⚡ Quick Fill Credentials</span>
+          <span style="font-size: 0.7rem; background: #dbeafe; color: #1e40af; padding: 2px 6px; border-radius: 4px;">Demo</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 0.375rem;">
+          <button type="button" id="btn-fill-officer1" class="btn-action" style="text-align: left; font-size: 0.75rem; justify-content: space-between;">
+            <span><strong>PWD Senior Officer:</strong> officer@municipal.gov</span>
+            <span style="color: #1d4ed8;">Fill</span>
+          </button>
+          <button type="button" id="btn-fill-officer2" class="btn-action" style="text-align: left; font-size: 0.75rem; justify-content: space-between;">
+            <span><strong>Sanitation Officer:</strong> sanitation.officer@municipal.gov</span>
+            <span style="color: #1d4ed8;">Fill</span>
+          </button>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--color-gray-200); font-size: 0.8125rem; color: var(--color-gray-600);">
+        Are you a citizen reporting a municipal issue? <a href="/login.html" style="color: var(--color-emerald-600); font-weight: 600; text-decoration: none;">Go to Citizen Login</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="gov-footer">
+    <div class="gov-footer-bottom">
+      <div>© 2026 Municipal Digital Government Platform • Officer Duty Operations</div>
+      <div>API URL: <code style="background:rgba(255,255,255,0.1); padding:2px 4px; border-radius:4px;" id="officer-api-url">http://localhost:5000/api</code> <button class="trigger-api-config api-config-btn" style="margin-left:8px;">Change</button></div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { auth } from '/js/auth.js';
+    import { api } from '/js/api.js';
+    import { validator } from '/js/validation.js';
+    import { appUI } from '/js/app.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const apiUrlEl = document.getElementById('officer-api-url');
+      if (apiUrlEl) apiUrlEl.textContent = api.getBaseUrl();
+
+      // Quick Fill Buttons
+      document.getElementById('btn-fill-officer1')?.addEventListener('click', () => {
+        document.getElementById('officer-email').value = 'officer@municipal.gov';
+        document.getElementById('officer-password').value = 'Officer@123';
+        appUI.showToast('Officer credentials prefilled!', 'info');
+      });
+
+      document.getElementById('btn-fill-officer2')?.addEventListener('click', () => {
+        document.getElementById('officer-email').value = 'sanitation.officer@municipal.gov';
+        document.getElementById('officer-password').value = 'Officer@123';
+        appUI.showToast('Sanitation Officer prefilled!', 'info');
+      });
+
+      document.getElementById('duty-help-link')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        appUI.showToast('Contact your Municipal IT Admin if your Officer credentials are locked or missing.', 'info');
+      });
+
+      const form = document.getElementById('officer-login-form');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const emailInput = document.getElementById('officer-email');
+        const passwordInput = document.getElementById('officer-password');
+        const submitBtn = document.getElementById('officer-submit-btn');
+
+        let isValid = true;
+
+        if (!validator.isValidEmail(emailInput.value)) {
+          validator.markInvalid(emailInput, 'Please enter a valid officer email address');
+          isValid = false;
+        } else validator.clearInvalid(emailInput);
+
+        if (!passwordInput.value) {
+          validator.markInvalid(passwordInput, 'Password is required');
+          isValid = false;
+        } else validator.clearInvalid(passwordInput);
+
+        if (!isValid) return;
+
+        try {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span class="spinner" style="width:16px; height:16px; margin-right:8px;"></span> Authenticating Officer...';
+
+          const res = await auth.login(emailInput.value.trim(), passwordInput.value);
+          
+          // Verify role from user response or auth service
+          const role = auth.getRole();
+          if (role && role !== 'officer' && role !== 'admin') {
+            appUI.showToast(`Logged in as ${role.toUpperCase()}, but redirected to your designated portal.`, 'warning');
+          } else {
+            appUI.showToast('Officer authentication successful!', 'success');
+          }
+
+          setTimeout(() => {
+            if (role === 'admin') window.location.href = '/admin/dashboard.html';
+            else if (role === 'officer') window.location.href = '/officer/dashboard.html';
+            else window.location.href = '/citizen/dashboard.html';
+          }, 400);
+
+        } catch (err) {
+          appUI.showToast(`Officer Login Failed: ${err.message}`, 'error');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '👮 Sign In to Officer Dashboard';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

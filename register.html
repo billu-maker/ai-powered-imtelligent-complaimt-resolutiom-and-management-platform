@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citizen Account Registration - Municipal Complaint Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/forms.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body style="background: var(--color-gray-100); display: flex; flex-direction: column; min-height: 100vh;">
+
+  <!-- Official Seal Bar -->
+  <div class="gov-top-bar">
+    <div class="container">
+      <div>🏛️ <strong>Municipal Government Digital Portal</strong></div>
+      <div>Citizen Account Registration</div>
+    </div>
+  </div>
+
+  <div id="connection-status-banner"></div>
+
+  <!-- Header -->
+  <nav class="gov-navbar">
+    <div class="gov-navbar-inner">
+      <a href="/" class="gov-logo">
+        <div class="gov-seal-icon">🏛️</div>
+        <div class="gov-title-wrapper">
+          <span class="gov-title">Municipal Portal</span>
+          <span class="gov-subtitle">Citizen Registration</span>
+        </div>
+      </a>
+      <a href="/login.html" class="nav-link">Back to Login</a>
+    </div>
+  </nav>
+
+  <!-- Register Form Card -->
+  <main style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 2.5rem 1rem;">
+    <div class="card" style="width: 100%; max-width: 520px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);">
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.375rem; font-weight: 800; color: var(--color-navy-900); margin: 0;">Create Citizen Portal Account</h2>
+        <p style="font-size: 0.875rem; color: var(--color-gray-600); margin-top: 0.25rem;">
+          Register to file complaints, track resolutions, and receive official notifications.
+        </p>
+      </div>
+
+      <form id="register-form">
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Full Name <span class="required">*</span></label>
+          <input type="text" id="reg-name" class="form-control" placeholder="John Doe" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email Address <span class="required">*</span></label>
+          <input type="email" id="reg-email" class="form-control" placeholder="john.doe@example.com" required />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;" class="responsive-grid">
+          <div class="form-group">
+            <label class="form-label" for="reg-phone">Phone Number</label>
+            <input type="tel" id="reg-phone" class="form-control" placeholder="+1 (555) 000-0000" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-address">Locality / Address</label>
+            <input type="text" id="reg-address" class="form-control" placeholder="Ward 4, Main St" />
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;" class="responsive-grid">
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Password <span class="required">*</span></label>
+            <input type="password" id="reg-password" class="form-control" placeholder="At least 6 characters" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-confirm-password">Confirm Password <span class="required">*</span></label>
+            <input type="password" id="reg-confirm-password" class="form-control" placeholder="Re-enter password" required />
+          </div>
+        </div>
+
+        <button type="submit" id="reg-submit-btn" class="nav-btn-primary" style="width: 100%; justify-content: center; padding: 0.75rem; font-size: 0.9375rem; margin-top: 0.5rem;">
+          Complete Registration
+        </button>
+      </form>
+
+      <div style="text-align: center; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--color-gray-200); font-size: 0.875rem; color: var(--color-gray-600);">
+        Already registered? <a href="/login.html" style="color: var(--color-emerald-600); font-weight: 600; text-decoration: none;">Sign In Here</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="gov-footer">
+    <div class="gov-footer-bottom">
+      <div>© 2026 Municipal Digital Government Platform</div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { auth } from '/js/auth.js';
+    import { validator } from '/js/validation.js';
+    import { appUI } from '/js/app.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('register-form');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('reg-name');
+        const email = document.getElementById('reg-email');
+        const phone = document.getElementById('reg-phone');
+        const address = document.getElementById('reg-address');
+        const password = document.getElementById('reg-password');
+        const confirmPassword = document.getElementById('reg-confirm-password');
+        const submitBtn = document.getElementById('reg-submit-btn');
+
+        let isValid = true;
+
+        if (!name.value.trim()) {
+          validator.markInvalid(name, 'Full name is required');
+          isValid = false;
+        } else validator.clearInvalid(name);
+
+        if (!validator.isValidEmail(email.value)) {
+          validator.markInvalid(email, 'Valid email required');
+          isValid = false;
+        } else validator.clearInvalid(email);
+
+        if (!validator.isValidPassword(password.value)) {
+          validator.markInvalid(password, 'Password must be at least 6 characters');
+          isValid = false;
+        } else validator.clearInvalid(password);
+
+        if (password.value !== confirmPassword.value) {
+          validator.markInvalid(confirmPassword, 'Passwords do not match');
+          isValid = false;
+        } else validator.clearInvalid(confirmPassword);
+
+        if (!isValid) return;
+
+        try {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span class="spinner" style="width:16px; height:16px; margin-right:8px;"></span> Registering Account...';
+
+          await auth.register({
+            name: name.value.trim(),
+            email: email.value.trim(),
+            phone: phone.value.trim(),
+            address: address.value.trim(),
+            password: password.value,
+            role: 'Citizen'
+          });
+
+          appUI.showToast('Registration completed successfully! Please sign in.', 'success');
+          setTimeout(() => {
+            window.location.href = '/login.html?registered=1';
+          }, 1000);
+
+        } catch (err) {
+          appUI.showToast(`Registration Failed: ${err.message}`, 'error');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = 'Complete Registration';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

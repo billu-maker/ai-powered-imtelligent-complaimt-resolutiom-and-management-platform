@@ -1,0 +1,6 @@
+{
+  "name": "AI-Powered Intelligent Complaint Resolution Platform",
+  "description": "Production-style government complaint management platform frontend for citizens, municipal officers, and administrators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

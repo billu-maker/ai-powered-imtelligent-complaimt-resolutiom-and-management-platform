@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citizen Dashboard - Municipal Grievance Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/forms.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+
+  <!-- Official Seal Bar -->
+  <div class="gov-top-bar">
+    <div class="container">
+      <div>🏛️ <strong>Municipal Citizen Services Portal</strong></div>
+      <button id="sidebar-toggle-btn" class="btn-action" style="padding:0.2rem 0.5rem; font-size:0.75rem;">☰ Menu</button>
+    </div>
+  </div>
+
+  <div id="connection-status-banner"></div>
+
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-user-info">
+          <div class="sidebar-avatar" id="sidebar-user-avatar">C</div>
+          <div>
+            <div class="sidebar-user-name" id="sidebar-user-fullname">Citizen User</div>
+            <div class="sidebar-user-role" id="sidebar-user-role">CITIZEN</div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li>
+          <a href="/citizen/dashboard.html" class="sidebar-link active">
+            <span>📊</span> Dashboard Overview
+          </a>
+        </li>
+        <li>
+          <a href="/citizen/complaints.html" class="sidebar-link">
+            <span>📝</span> My Submitted Complaints
+          </a>
+        </li>
+        <li>
+          <a href="/complaint.html" class="sidebar-link">
+            <span>➕</span> File New Complaint
+          </a>
+        </li>
+        <li>
+          <a href="/citizen/profile.html" class="sidebar-link">
+            <span>👤</span> My Profile
+          </a>
+        </li>
+        <li style="margin-top: auto;">
+          <a href="#" id="sidebar-logout-btn" class="sidebar-link" style="color: #fca5a5;">
+            <span>🚪</span> Sign Out
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <div class="dashboard-page-header">
+        <div>
+          <h1 class="dashboard-title">Welcome, <span id="citizen-user-name">Citizen</span></h1>
+          <div class="dashboard-subtitle">Track and manage your submitted civic complaints.</div>
+        </div>
+        <a href="/complaint.html" class="nav-btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+          <span>➕</span> File New Complaint
+        </a>
+      </div>
+
+      <!-- Real Stat Cards (0 Defaults) -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Total Submitted</span>
+            <div class="stat-icon">📑</div>
+          </div>
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-footer">Total complaints filed</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Pending Review</span>
+            <div class="stat-icon" style="color: #d97706;">⏳</div>
+          </div>
+          <div class="stat-value" id="stat-pending" style="color: #d97706;">0</div>
+          <div class="stat-footer">Awaiting department routing</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">In Progress</span>
+            <div class="stat-icon" style="color: #2563eb;">⚙️</div>
+          </div>
+          <div class="stat-value" id="stat-in-progress" style="color: #2563eb;">0</div>
+          <div class="stat-footer">Assigned field inspection</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Resolved</span>
+            <div class="stat-icon" style="color: var(--color-emerald-600);">✅</div>
+          </div>
+          <div class="stat-value" id="stat-resolved" style="color: var(--color-emerald-600);">0</div>
+          <div class="stat-footer">Work completed</div>
+        </div>
+      </div>
+
+      <!-- Recent Complaints Table -->
+      <div class="table-container">
+        <div class="table-header-bar">
+          <h3 class="table-title">Recent Submissions</h3>
+          <a href="/citizen/complaints.html" class="btn-action">View All Complaints</a>
+        </div>
+        <table class="gov-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Submitted Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="citizen-recent-tbody">
+            <!-- Loaded dynamically from API -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initCitizenDashboard } from '/js/citizen.js';
+    import '/js/dashboard.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initCitizenDashboard();
+    });
+  </script>
+</body>
+</html>

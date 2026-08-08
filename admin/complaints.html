@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master Complaints Directory - Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/forms.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+
+  <div class="gov-top-bar">
+    <div class="container">
+      <div>🏛️ <strong>Master Complaint Oversight Directory</strong></div>
+      <button id="sidebar-toggle-btn" class="btn-action" style="padding:0.2rem 0.5rem; font-size:0.75rem;">☰ Menu</button>
+    </div>
+  </div>
+
+  <div id="connection-status-banner"></div>
+
+  <div class="dashboard-wrapper">
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-user-info">
+          <div class="sidebar-avatar" style="background:#0f172a; border: 1px solid rgba(255,255,255,0.2);">A</div>
+          <div>
+            <div class="sidebar-user-name">Administrator</div>
+            <div class="sidebar-user-role" style="color:#38bdf8;">ADMIN CONSOLE</div>
+          </div>
+        </div>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="/admin/dashboard.html" class="sidebar-link"><span>📊</span> System Analytics</a></li>
+        <li><a href="/admin/complaints.html" class="sidebar-link active"><span>📁</span> Master Complaints</a></li>
+        <li><a href="/admin/officers.html" class="sidebar-link"><span>👮</span> Officer Management</a></li>
+        <li><a href="/admin/departments.html" class="sidebar-link"><span>🏢</span> Departments</a></li>
+        <li><a href="/admin/settings.html" class="sidebar-link"><span>⚙️</span> Platform Settings</a></li>
+        <li style="margin-top: auto;"><a href="#" id="sidebar-logout-btn" class="sidebar-link" style="color: #fca5a5;"><span>🚪</span> Sign Out</a></li>
+      </ul>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="dashboard-page-header">
+        <div>
+          <h1 class="dashboard-title">Master Complaint Directory</h1>
+          <div class="dashboard-subtitle">Assign departments, designate field officers, and override status.</div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="gov-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Priority</th>
+              <th>Department</th>
+              <th>Assigned Officer</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-complaints-tbody">
+            <!-- Loaded dynamically from API -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initAdminComplaints } from '/js/admin.js';
+    import '/js/dashboard.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initAdminComplaints();
+    });
+  </script>
+</body>
+</html>

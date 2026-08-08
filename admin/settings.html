@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platform Settings - Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/forms.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+
+  <div class="gov-top-bar">
+    <div class="container">
+      <div>🏛️ <strong>Platform System Configuration</strong></div>
+      <button id="sidebar-toggle-btn" class="btn-action" style="padding:0.2rem 0.5rem; font-size:0.75rem;">☰ Menu</button>
+    </div>
+  </div>
+
+  <div id="connection-status-banner"></div>
+
+  <div class="dashboard-wrapper">
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-user-info">
+          <div class="sidebar-avatar" style="background:#0f172a; border: 1px solid rgba(255,255,255,0.2);">A</div>
+          <div>
+            <div class="sidebar-user-name">Administrator</div>
+            <div class="sidebar-user-role" style="color:#38bdf8;">ADMIN CONSOLE</div>
+          </div>
+        </div>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="/admin/dashboard.html" class="sidebar-link"><span>📊</span> System Analytics</a></li>
+        <li><a href="/admin/complaints.html" class="sidebar-link"><span>📁</span> Master Complaints</a></li>
+        <li><a href="/admin/officers.html" class="sidebar-link"><span>👮</span> Officer Management</a></li>
+        <li><a href="/admin/departments.html" class="sidebar-link"><span>🏢</span> Departments</a></li>
+        <li><a href="/admin/settings.html" class="sidebar-link active"><span>⚙️</span> Platform Settings</a></li>
+        <li style="margin-top: auto;"><a href="#" id="sidebar-logout-btn" class="sidebar-link" style="color: #fca5a5;"><span>🚪</span> Sign Out</a></li>
+      </ul>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="dashboard-page-header">
+        <div>
+          <h1 class="dashboard-title">Backend API & System Settings</h1>
+          <div class="dashboard-subtitle">Configure backend API connection parameters and platform defaults.</div>
+        </div>
+      </div>
+
+      <div class="card" style="max-width: 680px; margin-bottom: 1.5rem;">
+        <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--color-navy-900); margin-bottom: 1rem; border-bottom: 1px solid var(--color-gray-200); padding-bottom: 0.5rem;">
+          REST API Server Connection
+        </h3>
+
+        <form id="settings-api-form">
+          <div class="form-group">
+            <label class="form-label" for="settings-api-url">Backend REST API Base URL</label>
+            <input type="url" id="settings-api-url" class="form-control" required />
+            <div class="form-hint">Default value: <code>http://localhost:5000/api</code></div>
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; margin-top: 1.25rem;">
+            <button type="submit" class="nav-btn-primary">Save API Base Endpoint</button>
+            <button type="button" id="test-connection-btn" class="btn-action">Test Backend Connectivity</button>
+          </div>
+        </form>
+
+        <div id="test-result-box" style="margin-top: 1rem; display: none; padding: 0.875rem; border-radius: 6px; font-size: 0.875rem;"></div>
+      </div>
+
+      <div class="card" style="max-width: 680px;">
+        <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--color-navy-900); margin-bottom: 1rem; border-bottom: 1px solid var(--color-gray-200); padding-bottom: 0.5rem;">
+          System Operational Defaults
+        </h3>
+        <p style="font-size: 0.875rem; color: var(--color-gray-600); margin-bottom: 1rem;">
+          Standard SLA resolution targets: High Priority (24 Hours), Medium Priority (72 Hours), Low Priority (7 Days).
+        </p>
+        <div style="font-size: 0.8125rem; color: var(--color-gray-600); background: var(--color-gray-100); padding: 0.75rem; border-radius: 6px;">
+          🔒 All API communication uses JWT bearer tokens for secure municipal operations.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { api } from '/js/api.js';
+    import { auth } from '/js/auth.js';
+    import { appUI } from '/js/app.js';
+    import '/js/dashboard.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      auth.requireAuth(['admin']);
+
+      const urlInput = document.getElementById('settings-api-url');
+      if (urlInput) urlInput.value = api.getBaseUrl();
+
+      const form = document.getElementById('settings-api-form');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (urlInput.value) {
+            api.setBaseUrl(urlInput.value);
+            appUI.showToast('API Base URL saved successfully!', 'success');
+            setTimeout(() => window.location.reload(), 500);
+          }
+        });
+      }
+
+      const testBtn = document.getElementById('test-connection-btn');
+      const box = document.getElementById('test-result-box');
+
+      if (testBtn && box) {
+        testBtn.addEventListener('click', async () => {
+          box.style.display = 'block';
+          box.className = 'form-hint';
+          box.style.background = '#f1f5f9';
+          box.textContent = 'Testing connection to ' + urlInput.value + '...';
+
+          try {
+            const health = await api.checkHealth();
+            if (health.connected) {
+              box.style.background = '#d1fae5';
+              box.style.color = '#065f46';
+              box.textContent = '✅ Success: Connected to backend server API at ' + urlInput.value;
+            } else {
+              box.style.background = '#fee2e2';
+              box.style.color = '#991b1b';
+              box.textContent = '⚠️ Connected, but health check returned error: ' + health.error;
+            }
+          } catch (err) {
+            box.style.background = '#fee2e2';
+            box.style.color = '#991b1b';
+            box.textContent = '❌ Backend Unreachable: ' + err.message;
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

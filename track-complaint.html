@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Complaint Status - Municipal Grievance Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/forms.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+
+  <!-- Official Seal Bar -->
+  <div class="gov-top-bar">
+    <div class="container">
+      <div>🏛️ <strong>Official Municipal Government Tracking Portal</strong></div>
+      <div>Real-Time Resolution Audit Trail</div>
+    </div>
+  </div>
+
+  <div id="connection-status-banner"></div>
+
+  <!-- Header -->
+  <nav class="gov-navbar">
+    <div class="gov-navbar-inner">
+      <a href="/" class="gov-logo">
+        <div class="gov-seal-icon">🏛️</div>
+        <div class="gov-title-wrapper">
+          <span class="gov-title">Municipal Complaint Portal</span>
+          <span class="gov-subtitle">Status & Progress Tracking</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/complaint.html" class="nav-link">File Complaint</a></li>
+        <li><a href="/track-complaint.html" class="nav-link active">Track Complaint</a></li>
+        <li><a href="/complaints.html" class="nav-link">Public Directory</a></li>
+      </ul>
+      <div id="nav-user-profile"></div>
+    </div>
+  </nav>
+
+  <!-- Main Section -->
+  <main style="max-width: 900px; margin: 2rem auto; padding: 0 1.25rem;">
+    <!-- Search Bar Card -->
+    <div class="card">
+      <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--color-navy-900); margin-bottom: 0.5rem;">Track Your Complaint Status</h2>
+      <p style="font-size: 0.875rem; color: var(--color-gray-600); margin-bottom: 1.25rem;">
+        Enter your official Complaint ID returned upon submission to view live progress, assigned officer, field inspections, and resolution photos.
+      </p>
+
+      <form id="track-search-form" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <input type="text" id="track-id-input" class="form-control" placeholder="Enter Complaint ID (e.g. 64f81a7b...)" style="flex: 1; min-width: 260px;" required />
+        <button type="submit" class="nav-btn-primary" style="padding: 0.625rem 1.5rem; font-size: 0.9375rem; display: inline-flex; align-items: center; gap: 0.5rem;">
+          🔍 Track Status
+        </button>
+      </form>
+    </div>
+
+    <!-- Results & Timeline Container -->
+    <div id="track-result-container">
+      <div class="empty-state" style="margin-top: 1.5rem;">
+        <div class="empty-state-icon">🔍</div>
+        <h3 class="empty-state-title">Enter a Complaint ID above</h3>
+        <p class="empty-state-desc">Live resolution details and officer audit history will be fetched directly from the backend server.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="gov-footer">
+    <div class="gov-footer-bottom">
+      <div>© 2026 Municipal Digital Government Platform</div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initTrackComplaint } from '/js/complaints.js';
+    import { auth } from '/js/auth.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      auth.updateHeaderUI();
+      initTrackComplaint();
+    });
+  </script>
+</body>
+</html>

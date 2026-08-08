@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Officer Profile - Municipal Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/forms.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+
+  <div class="gov-top-bar">
+    <div class="container">
+      <div>🏛️ <strong>Officer Operations Profile</strong></div>
+    </div>
+  </div>
+
+  <div id="connection-status-banner"></div>
+
+  <div class="dashboard-wrapper">
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-user-info">
+          <div class="sidebar-avatar" id="sidebar-user-avatar">O</div>
+          <div>
+            <div class="sidebar-user-name" id="sidebar-user-fullname">Officer</div>
+            <div class="sidebar-user-role">OPERATIONS</div>
+          </div>
+        </div>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="/officer/dashboard.html" class="sidebar-link"><span>📊</span> Operations Dashboard</a></li>
+        <li><a href="/officer/complaints.html" class="sidebar-link"><span>📋</span> Assigned Complaints Queue</a></li>
+        <li><a href="/officer/profile.html" class="sidebar-link active"><span>👮</span> Officer Profile</a></li>
+        <li style="margin-top: auto;"><a href="#" id="sidebar-logout-btn" class="sidebar-link" style="color: #fca5a5;"><span>🚪</span> Sign Out</a></li>
+      </ul>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="dashboard-page-header">
+        <div>
+          <h1 class="dashboard-title">Officer Credentials & Credentials</h1>
+          <div class="dashboard-subtitle">Municipal department assignment and profile settings.</div>
+        </div>
+      </div>
+
+      <div class="card" style="max-width: 600px;">
+        <div style="display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid var(--color-gray-200); padding-bottom: 1.25rem; margin-bottom: 1.5rem;">
+          <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--color-navy-900); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800;">
+            👮
+          </div>
+          <div>
+            <div style="font-size: 1.125rem; font-weight: 700; color: var(--color-navy-900);">Municipal Field Officer Account</div>
+            <div style="font-size: 0.8125rem; color: var(--color-gray-600);">Role: <span id="profile-role-badge" class="badge badge-assigned">Officer</span></div>
+          </div>
+        </div>
+
+        <form id="profile-form">
+          <div class="form-group">
+            <label class="form-label" for="profile-name">Full Officer Name</label>
+            <input type="text" id="profile-name" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="profile-email">Official Email (Read-only)</label>
+            <input type="email" id="profile-email" class="form-control" disabled style="background: var(--color-gray-100);" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="profile-phone">Contact Phone Number</label>
+            <input type="tel" id="profile-phone" class="form-control" placeholder="+1 (555) 000-0000" />
+          </div>
+
+          <button type="submit" class="nav-btn-primary" style="padding: 0.75rem 1.5rem; font-size: 0.9375rem; margin-top: 0.5rem;">
+            Save Profile Updates
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initCitizenProfile } from '/js/citizen.js';
+    import '/js/dashboard.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initCitizenProfile();
+    });
+  </script>
+</body>
+</html>

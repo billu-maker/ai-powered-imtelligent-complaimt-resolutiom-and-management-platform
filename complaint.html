@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Official Complaint - Municipal Grievance Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/forms.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+
+  <!-- Official Seal Bar -->
+  <div class="gov-top-bar">
+    <div class="container">
+      <div>🏛️ <strong>Official Municipal Government Grievance Registration</strong></div>
+      <div>24/7 Digital Citizen Filing</div>
+    </div>
+  </div>
+
+  <div id="connection-status-banner"></div>
+
+  <!-- Header -->
+  <nav class="gov-navbar">
+    <div class="gov-navbar-inner">
+      <a href="/" class="gov-logo">
+        <div class="gov-seal-icon">🏛️</div>
+        <div class="gov-title-wrapper">
+          <span class="gov-title">Municipal Complaint Portal</span>
+          <span class="gov-subtitle">Grievance Registration</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/complaint.html" class="nav-link active">File Complaint</a></li>
+        <li><a href="/track-complaint.html" class="nav-link">Track Complaint</a></li>
+        <li><a href="/complaints.html" class="nav-link">Public Directory</a></li>
+      </ul>
+      <div id="nav-user-profile"></div>
+    </div>
+  </nav>
+
+  <!-- Form Main Section -->
+  <main style="max-width: 800px; margin: 2rem auto; padding: 0 1.25rem;">
+    <div class="card">
+      <div style="border-bottom: 1px solid var(--color-gray-200); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+        <h1 style="font-size: 1.5rem; font-weight: 800; color: var(--color-navy-900); margin: 0;">File a Public Complaint</h1>
+        <p style="font-size: 0.875rem; color: var(--color-gray-600); margin-top: 0.25rem;">
+          Report municipal issues directly to city operations. Provide accurate location details and upload photo evidence.
+        </p>
+      </div>
+
+      <form id="complaint-submit-form" enctype="multipart/form-data">
+        <div class="form-group">
+          <label class="form-label" for="complaint-title">Complaint Title <span class="required">*</span></label>
+          <input type="text" id="complaint-title" class="form-control" placeholder="e.g. Overflowing garbage bin near Central Market entrance" required />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;" class="responsive-grid">
+          <div class="form-group">
+            <label class="form-label" for="complaint-category">Grievance Category <span class="required">*</span></label>
+            <select id="complaint-category" class="form-control" required>
+              <option value="">-- Select Category --</option>
+              <option value="Sanitation & Waste">Sanitation & Waste Management</option>
+              <option value="Roads & Potholes">Roads & Potholes</option>
+              <option value="Water Supply & Drainage">Water Supply & Sewage Drainage</option>
+              <option value="Street Lighting">Street Lighting & Power Lines</option>
+              <option value="Public Health">Public Health & Vector Control</option>
+              <option value="Parks & Trees">Public Parks & Falling Trees</option>
+              <option value="Traffic & Signals">Traffic & Signal Maintenance</option>
+              <option value="General Civic Issue">General Civic Issue</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="complaint-department">Municipal Department</label>
+            <select id="complaint-department" class="form-control">
+              <option value="">-- Select Department (Auto-Assigned if Empty) --</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem;" class="responsive-grid">
+          <div class="form-group">
+            <label class="form-label" for="complaint-location">Specific Location / Landmark <span class="required">*</span></label>
+            <input type="text" id="complaint-location" class="form-control" placeholder="e.g. In front of House #42, 5th Main Street, Ward 12" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="complaint-priority">Priority Level</label>
+            <select id="complaint-priority" class="form-control">
+              <option value="Medium">Medium Priority</option>
+              <option value="High">High (Urgent Risk)</option>
+              <option value="Low">Low Priority</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="complaint-description">Detailed Description <span class="required">*</span></label>
+          <textarea id="complaint-description" class="form-control" placeholder="Describe the issue, duration, safety hazards, and any relevant details..." required></textarea>
+        </div>
+
+        <!-- Image Evidence Drag and Drop Dropzone -->
+        <div class="form-group">
+          <label class="form-label">Upload Evidence Image (Optional)</label>
+          <div class="file-dropzone" id="image-dropzone">
+            <div class="file-dropzone-icon">📷</div>
+            <div style="font-weight: 600; font-size: 0.9375rem; color: var(--color-navy-900);">Click or Drag & Drop Photo Here</div>
+            <div style="font-size: 0.75rem; color: var(--color-gray-600); margin-top: 0.25rem;">Supports JPEG, PNG, WEBP (Max 5MB)</div>
+            <input type="file" id="evidence-file-input" accept="image/jpeg,image/png,image/webp" style="display: none;" />
+          </div>
+
+          <div class="file-preview-container" id="file-preview-container">
+            <img src="" id="file-preview-image" class="file-preview-thumb" alt="Preview" />
+            <div style="flex: 1;">
+              <div id="file-preview-name" style="font-weight: 600; font-size: 0.875rem;">filename.jpg</div>
+              <div style="font-size: 0.75rem; color: var(--color-emerald-600);">Image ready for upload</div>
+            </div>
+            <button type="button" class="btn-action" id="remove-file-btn" style="color: #dc2626; border-color: #fca5a5;">Remove</button>
+          </div>
+        </div>
+
+        <button type="submit" id="submit-complaint-btn" class="nav-btn-primary" style="width: 100%; justify-content: center; padding: 0.875rem; font-size: 1rem; margin-top: 1rem;">
+          Submit Official Complaint
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="gov-footer">
+    <div class="gov-footer-bottom">
+      <div>© 2026 Municipal Digital Government Platform</div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initComplaintForm } from '/js/complaints.js';
+    import { auth } from '/js/auth.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      auth.updateHeaderUI();
+      initComplaintForm();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Powered Municipal Complaint Resolution Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/forms.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+
+  <!-- Official Government Seal Bar -->
+  <div class="gov-top-bar">
+    <div class="container">
+      <div>🏛️ <strong>Official Municipal Government Digital Portal</strong></div>
+      <div>24/7 Citizen Service Helpline: 1800-MUNI-HELP</div>
+    </div>
+  </div>
+
+  <!-- Connection Status Banner -->
+  <div id="connection-status-banner"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="gov-navbar">
+    <div class="gov-navbar-inner">
+      <a href="/" class="gov-logo">
+        <div class="gov-seal-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="gov-title-wrapper">
+          <span class="gov-title">Municipal Complaint Portal</span>
+          <span class="gov-subtitle">AI-Powered Intelligent Resolution & Management System</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link active">Home</a></li>
+        <li><a href="/complaint.html" class="nav-link">File Complaint</a></li>
+        <li><a href="/track-complaint.html" class="nav-link">Track Complaint</a></li>
+        <li><a href="/complaints.html" class="nav-link">Public Directory</a></li>
+      </ul>
+
+      <div id="nav-user-profile">
+        <a href="/login.html" class="nav-link">Login</a>
+        <a href="/register.html" class="nav-btn-primary">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header style="background: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-800) 100%); color: #ffffff; padding: 4.5rem 1.25rem 3.5rem; text-align: center;">
+    <div style="max-width: 900px; margin: 0 auto;">
+      <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.1); padding: 0.375rem 0.875rem; border-radius: 9999px; font-size: 0.8125rem; font-weight: 600; color: #a7f3d0; margin-bottom: 1.25rem; border: 1px solid rgba(255,255,255,0.15);">
+        ✨ Automated Categorization & SLA Tracking
+      </div>
+      <h1 style="font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 1.25rem;">
+        Intelligent Public Grievance Resolution & Tracking
+      </h1>
+      <p style="font-size: 1.125rem; color: #cbd5e1; max-width: 720px; margin: 0 auto 2.5rem; line-height: 1.6;">
+        Submit civic grievances directly to municipal departments. Track real-time progress, field inspections, and official resolution evidence in an transparent digital platform.
+      </p>
+
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/complaint.html" class="nav-btn-primary" style="padding: 0.875rem 1.75rem; font-size: 1rem; background: var(--color-emerald-600); box-shadow: 0 4px 12px rgba(5,150,105,0.3);">
+          📝 File Official Complaint
+        </a>
+        <a href="/track-complaint.html" style="padding: 0.875rem 1.75rem; font-size: 1rem; background: rgba(255,255,255,0.1); color: #ffffff; text-decoration: none; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); font-weight: 600; transition: background 0.2s;">
+          🔍 Track Status by ID
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Real-time Live Statistics (NO MOCK DATA) -->
+  <section style="max-width: 1280px; margin: -2rem auto 3rem; padding: 0 1.25rem; position: relative; z-index: 10;">
+    <div style="background: #ffffff; border-radius: 12px; padding: 1.75rem; border: 1px solid var(--color-gray-200); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08); display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; text-align: center;">
+      <div>
+        <div style="font-size: 0.75rem; font-weight: 700; color: var(--color-gray-600); text-transform: uppercase;">Total Registered Complaints</div>
+        <div id="home-stat-total" style="font-size: 2.25rem; font-weight: 800; color: var(--color-navy-900); margin-top: 0.25rem;">0</div>
+      </div>
+      <div>
+        <div style="font-size: 0.75rem; font-weight: 700; color: var(--color-gray-600); text-transform: uppercase;">Currently In Progress</div>
+        <div id="home-stat-progress" style="font-size: 2.25rem; font-weight: 800; color: #2563eb; margin-top: 0.25rem;">0</div>
+      </div>
+      <div>
+        <div style="font-size: 0.75rem; font-weight: 700; color: var(--color-gray-600); text-transform: uppercase;">Successfully Resolved</div>
+        <div id="home-stat-resolved" style="font-size: 2.25rem; font-weight: 800; color: var(--color-emerald-600); margin-top: 0.25rem;">0</div>
+      </div>
+      <div>
+        <div style="font-size: 0.75rem; font-weight: 700; color: var(--color-gray-600); text-transform: uppercase;">Active Municipal Officers</div>
+        <div id="home-stat-officers" style="font-size: 2.25rem; font-weight: 800; color: var(--color-navy-900); margin-top: 0.25rem;">0</div>
+      </div>
+    </div>
+    <div id="stats-notice" style="text-align: center; font-size: 0.75rem; color: var(--color-gray-600); margin-top: 0.5rem;">
+      * Statistics are dynamically calculated from real database records via REST API.
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section style="max-width: 1280px; margin: 0 auto 4rem; padding: 0 1.25rem;">
+    <div style="text-align: center; margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.875rem; font-weight: 800; color: var(--color-navy-900);">Transparent Complaint Resolution Process</h2>
+      <p style="color: var(--color-gray-600); font-size: 0.9375rem; max-width: 600px; margin: 0.5rem auto 0;">
+        From submission to field inspection and evidence verification.
+      </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+      <div class="card" style="text-align: center;">
+        <div style="width: 50px; height: 50px; border-radius: 50%; background: #eff6ff; color: #2563eb; display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem;">1</div>
+        <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--color-navy-900); margin-bottom: 0.5rem;">1. Submit Report</h3>
+        <p style="font-size: 0.875rem; color: var(--color-gray-600);">Fill out location, problem details, and upload image evidence of the civic issue.</p>
+      </div>
+
+      <div class="card" style="text-align: center;">
+        <div style="width: 50px; height: 50px; border-radius: 50%; background: #fef3c7; color: #d97706; display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem;">2</div>
+        <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--color-navy-900); margin-bottom: 0.5rem;">2. Auto-Routing & Assignment</h3>
+        <p style="font-size: 0.875rem; color: var(--color-gray-600);">System routes complaint to appropriate municipal department and assigns field officer.</p>
+      </div>
+
+      <div class="card" style="text-align: center;">
+        <div style="width: 50px; height: 50px; border-radius: 50%; background: #d1fae5; color: var(--color-emerald-600); display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem;">3</div>
+        <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--color-navy-900); margin-bottom: 0.5rem;">3. Resolution & Proof</h3>
+        <p style="font-size: 0.875rem; color: var(--color-gray-600);">Officer performs field remediation, adds official remarks, and uploads photo evidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="gov-footer">
+    <div class="gov-footer-inner">
+      <div>
+        <h4 style="color:#fff; font-weight:700; margin-bottom:0.75rem;">Municipal Grievance Redressal</h4>
+        <p style="font-size:0.8125rem;">AI-Powered Complaint Resolution & Management Platform for Smart Municipalities.</p>
+      </div>
+      <div>
+        <h5 style="color:#fff; font-weight:600; margin-bottom:0.5rem;">Quick Links</h5>
+        <ul style="list-style:none; padding:0; font-size:0.8125rem; display:flex; flex-direction:column; gap:0.375rem;">
+          <li><a href="/complaint.html" style="color:#cbd5e1; text-decoration:none;">File Complaint</a></li>
+          <li><a href="/track-complaint.html" style="color:#cbd5e1; text-decoration:none;">Track Complaint</a></li>
+          <li><a href="/login.html" style="color:#cbd5e1; text-decoration:none;">Official Login</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 style="color:#fff; font-weight:600; margin-bottom:0.5rem;">System Information</h5>
+        <p style="font-size:0.8125rem;">Connected API Base: <code style="background:rgba(255,255,255,0.1); padding:2px 4px; border-radius:4px;" id="footer-api-url">http://localhost:5000/api</code></p>
+        <button class="api-config-btn trigger-api-config" style="margin-top:0.5rem;">⚙️ Configure API Server URL</button>
+      </div>
+    </div>
+    <div class="gov-footer-bottom">
+      <div>© 2026 Municipal Digital Government Platform. All Rights Reserved.</div>
+      <div>Production API Connection Mode | Strictly Real Backend Data</div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { api } from '/js/api.js';
+    import { auth } from '/js/auth.js';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      auth.updateHeaderUI();
+
+      // Display configured API URL in footer
+      const footerApi = document.getElementById('footer-api-url');
+      if (footerApi) footerApi.textContent = api.getBaseUrl();
+
+      // Fetch Real Statistics from API (No Mock Data!)
+      try {
+        let stats = { total: 0, inProgress: 0, resolved: 0, officers: 0 };
+        
+        try {
+          const res = await api.get('/stats');
+          if (res && res.data) stats = res.data;
+          else if (res) stats = res;
+        } catch (e1) {
+          try {
+            const res = await api.get('/complaints');
+            const complaints = res.complaints || res.data || (Array.isArray(res) ? res : []);
+            stats.total = complaints.length;
+            complaints.forEach(c => {
+              const s = (c.status || '').toLowerCase();
+              if (s.includes('progress') || s === 'assigned') stats.inProgress++;
+              if (s === 'resolved' || s === 'closed') stats.resolved++;
+            });
+          } catch (e2) {}
+
+          try {
+            const oRes = await api.get('/officers');
+            const officers = oRes.officers || oRes.data || (Array.isArray(oRes) ? oRes : []);
+            stats.officers = officers.length;
+          } catch (e3) {}
+        }
+
+        document.getElementById('home-stat-total').textContent = stats.total || 0;
+        document.getElementById('home-stat-progress').textContent = stats.inProgress || 0;
+        document.getElementById('home-stat-resolved').textContent = stats.resolved || 0;
+        document.getElementById('home-stat-officers').textContent = stats.officers || 0;
+
+        if (!stats.total && !stats.officers) {
+          const notice = document.getElementById('stats-notice');
+          if (notice) notice.textContent = 'Live statistics: Database currently contains 0 records.';
+        }
+
+      } catch (err) {
+        const notice = document.getElementById('stats-notice');
+        if (notice) notice.textContent = 'Live statistics will appear here when connected to backend API.';
+      }
+    });
+  </script>
+</body>
+</html>

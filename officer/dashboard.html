@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Officer Dashboard - Municipal Grievance Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/forms.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+
+  <!-- Official Seal Bar -->
+  <div class="gov-top-bar">
+    <div class="container">
+      <div>🏛️ <strong>Municipal Field Operations Portal</strong></div>
+      <button id="sidebar-toggle-btn" class="btn-action" style="padding:0.2rem 0.5rem; font-size:0.75rem;">☰ Menu</button>
+    </div>
+  </div>
+
+  <div id="connection-status-banner"></div>
+
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-user-info">
+          <div class="sidebar-avatar" id="sidebar-user-avatar">O</div>
+          <div>
+            <div class="sidebar-user-name" id="officer-name-display">Officer</div>
+            <div class="sidebar-user-role" id="officer-dept-display">Operations</div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li>
+          <a href="/officer/dashboard.html" class="sidebar-link active">
+            <span>📊</span> Operations Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="/officer/complaints.html" class="sidebar-link">
+            <span>📋</span> Assigned Complaints Queue
+          </a>
+        </li>
+        <li>
+          <a href="/officer/profile.html" class="sidebar-link">
+            <span>👮</span> Officer Profile
+          </a>
+        </li>
+        <li style="margin-top: auto;">
+          <a href="#" id="sidebar-logout-btn" class="sidebar-link" style="color: #fca5a5;">
+            <span>🚪</span> Sign Out
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <div class="dashboard-page-header">
+        <div>
+          <h1 class="dashboard-title">Municipal Field Operations Dashboard</h1>
+          <div class="dashboard-subtitle">
+            Officer ID: <strong id="officer-id-display" style="font-family:monospace;">--</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real Stat Cards (0 Defaults) -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Total Assigned</span>
+            <div class="stat-icon">📑</div>
+          </div>
+          <div class="stat-value" id="officer-stat-total">0</div>
+          <div class="stat-footer">Queue volume</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Awaiting Inspection</span>
+            <div class="stat-icon" style="color: #d97706;">⏳</div>
+          </div>
+          <div class="stat-value" id="officer-stat-pending" style="color: #d97706;">0</div>
+          <div class="stat-footer">Assigned to your queue</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">In Progress</span>
+            <div class="stat-icon" style="color: #2563eb;">⚙️</div>
+          </div>
+          <div class="stat-value" id="officer-stat-in-progress" style="color: #2563eb;">0</div>
+          <div class="stat-footer">Under active field remediation</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Resolved</span>
+            <div class="stat-icon" style="color: var(--color-emerald-600);">✅</div>
+          </div>
+          <div class="stat-value" id="officer-stat-resolved" style="color: var(--color-emerald-600);">0</div>
+          <div class="stat-footer">Completed grievances</div>
+        </div>
+      </div>
+
+      <!-- Recent Queue Table -->
+      <div class="table-container">
+        <div class="table-header-bar">
+          <h3 class="table-title">Assigned Complaints Queue</h3>
+          <a href="/officer/complaints.html" class="btn-action">View Full Queue</a>
+        </div>
+        <table class="gov-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Priority</th>
+              <th>Date Assigned</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="officer-recent-tbody">
+            <!-- Loaded dynamically from API -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initOfficerDashboard } from '/js/officer.js';
+    import '/js/dashboard.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initOfficerDashboard();
+    });
+  </script>
+</body>
+</html>

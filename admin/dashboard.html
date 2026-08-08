@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Municipal Complaint Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/forms.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+
+  <!-- Official Seal Bar -->
+  <div class="gov-top-bar">
+    <div class="container">
+      <div>🏛️ <strong>Municipal Executive Administration Console</strong></div>
+      <button id="sidebar-toggle-btn" class="btn-action" style="padding:0.2rem 0.5rem; font-size:0.75rem;">☰ Menu</button>
+    </div>
+  </div>
+
+  <div id="connection-status-banner"></div>
+
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-user-info">
+          <div class="sidebar-avatar" id="sidebar-user-avatar" style="background:#0f172a; border: 1px solid rgba(255,255,255,0.2);">A</div>
+          <div>
+            <div class="sidebar-user-name" id="sidebar-user-fullname">Administrator</div>
+            <div class="sidebar-user-role" style="color:#38bdf8;">ADMIN CONSOLE</div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li>
+          <a href="/admin/dashboard.html" class="sidebar-link active">
+            <span>📊</span> System Analytics
+          </a>
+        </li>
+        <li>
+          <a href="/admin/complaints.html" class="sidebar-link"><span>📁</span> Master Complaints</a>
+        </li>
+        <li>
+          <a href="/admin/officers.html" class="sidebar-link"><span>👮</span> Officer Management</a>
+        </li>
+        <li>
+          <a href="/admin/departments.html" class="sidebar-link"><span>🏢</span> Departments</a>
+        </li>
+        <li>
+          <a href="/admin/settings.html" class="sidebar-link"><span>⚙️</span> Platform Settings</a>
+        </li>
+        <li style="margin-top: auto;">
+          <a href="#" id="sidebar-logout-btn" class="sidebar-link" style="color: #fca5a5;">
+            <span>🚪</span> Sign Out
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <div class="dashboard-page-header">
+        <div>
+          <h1 class="dashboard-title">Executive Analytics & Oversight</h1>
+          <div class="dashboard-subtitle">Real-time municipal grievance metrics and departmental SLA tracking.</div>
+        </div>
+      </div>
+
+      <!-- Real Stat Cards (0 Defaults) -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Total Volume</span>
+            <div class="stat-icon">📈</div>
+          </div>
+          <div class="stat-value" id="admin-stat-total">0</div>
+          <div class="stat-footer">Database records</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Unassigned / Pending</span>
+            <div class="stat-icon" style="color: #d97706;">⏳</div>
+          </div>
+          <div class="stat-value" id="admin-stat-pending" style="color: #d97706;">0</div>
+          <div class="stat-footer">Requires routing</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Active Field Remediation</span>
+            <div class="stat-icon" style="color: #2563eb;">⚙️</div>
+          </div>
+          <div class="stat-value" id="admin-stat-in-progress" style="color: #2563eb;">0</div>
+          <div class="stat-footer">Under officer inspection</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Resolved / Closed</span>
+            <div class="stat-icon" style="color: var(--color-emerald-600);">✅</div>
+          </div>
+          <div class="stat-value" id="admin-stat-resolved" style="color: var(--color-emerald-600);">0</div>
+          <div class="stat-footer">Verified completions</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Resolution Rate</span>
+            <div class="stat-icon" style="color: #0284c7;">🎯</div>
+          </div>
+          <div class="stat-value" id="admin-stat-rate" style="color: #0284c7;">0%</div>
+          <div class="stat-footer">Overall completion ratio</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem;" class="responsive-grid">
+        <!-- Master Complaints List -->
+        <div class="table-container">
+          <div class="table-header-bar">
+            <h3 class="table-title">Recent System Grievances</h3>
+            <a href="/admin/complaints.html" class="btn-action">Master Table</a>
+          </div>
+          <table class="gov-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Department</th>
+                <th>Submitted</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-recent-tbody">
+              <!-- Loaded dynamically from API -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Department Breakdown Card -->
+        <div class="card">
+          <h3 style="font-size: 1rem; font-weight: 700; color: var(--color-navy-900); margin-bottom: 1rem; border-bottom: 1px solid var(--color-gray-200); padding-bottom: 0.5rem;">
+            Complaints by Department
+          </h3>
+          <div id="admin-dept-breakdown">
+            <!-- Loaded dynamically from API -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initAdminDashboard } from '/js/admin.js';
+    import '/js/dashboard.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initAdminDashboard();
+    });
+  </script>
+</body>
+</html>
